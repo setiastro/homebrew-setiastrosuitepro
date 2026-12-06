@@ -2,8 +2,8 @@ class Saspro < Formula
   include Language::Python::Virtualenv
   desc "SetiAstro Suite Pro astrophotography image processing platform"
   homepage "https://setiastro.com"
-  url "https://github.com/setiastro/setiastrosuitepro/archive/refs/tags/V2.2.0.tar.gz"
-  sha256 "bcd45612f86b5b76552091840bed6f64673abf8d5d57ebf75deb480fda4420bd"
+  url "https://github.com/setiastro/setiastrosuitepro/archive/refs/tags/V2.2.1.tar.gz"
+  sha256 "936df453da4531c570e1b9f59b1a6f0b100daac08c118d052d9dc86cd5aa771c"
   license "GPL-3.0-only"
 
   depends_on "python@3.12" => :recommended
