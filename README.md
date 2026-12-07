@@ -40,7 +40,7 @@ brew uninstall --cask saspro
 
 ### Formula (Build from Source)
 
-For developers and power users who want to install directly from the PyPI source package.
+For developers and power users. Builds SASpro from the tagged GitHub release source into its own Python 3.14 virtual environment inside Homebrew's folders, with dependencies from PyPI. It does not change any other Python installation or its packages.
 
 ```bash
 brew install --formula saspro
@@ -55,6 +55,7 @@ To update:
 ```bash
 brew upgrade --formula saspro
 ```
+Upgrades rebuild the environment, but dependencies that did not change are reused from pip's cache instead of being downloaded again.
 
 To uninstall:
 ```bash
@@ -69,7 +70,7 @@ brew uninstall --formula saspro
 
 ### Formula
 - macOS 12 Monterey or later  
-- Homebrew Python 3.12
+- Homebrew Python 3.14 (`python@3.14`) — installed automatically as a dependency
 - OpenMP (`libomp`) — installed automatically as a dependency
 
 ## Notes
@@ -80,14 +81,22 @@ During formula installation you may see a warning about `imagecodecs/.dylibs/lib
 ### Command Line Tools Warning
 On macOS 15 Sequoia you may see a warning about Command Line Tools for Xcode 26.3. This is a Homebrew display issue related to Apple's version numbering change (Xcode 26 = the Xcode release for macOS 15). The formula handles this automatically and installation will complete successfully.
 
+### Python Version and Your Other Python Installations
+The formula always builds SASpro on Homebrew's `python@3.14`, regardless of which other Python versions are installed, and keeps all of SASpro's packages in its own virtual environment. Python 3.12 still receives security fixes but no longer gets bug fixes, and the scientific Python packages SASpro depends on are dropping support for it, so the formula uses 3.14.
+
+If installing `python@3.14` changed which Python `python3` runs in your shell, you can undo that without affecting SASpro:
+```bash
+brew unlink python@3.14
+```
+
 ### Numba Threading
-The formula automatically configures Numba to use the OpenMP threading layer (`NUMBA_THREADING_LAYER=omp`) which is required for stable operation when SASpro's parallel image processing functions are called from multiple threads simultaneously. This is handled transparently — no user configuration is needed.
+The formula automatically configures Numba to use the OpenMP threading layer (`NUMBA_THREADING_LAYER=omp`) and Homebrew's `libomp`, which lets SASpro run its parallel image processing (for example in the Blink Comparator) from multiple threads at once. This is handled transparently — no user configuration is needed. Settings you already have in your environment take precedence.
 
 ## Cask vs Formula — Which Should I Use?
 
 | | Cask | Formula |
 |---|---|---|
-| Install type | Pre-built DMG | Built from PyPI source |
+| Install type | Pre-built DMG | Built from release source (Python 3.14) |
 | Install time | Fast (~400MB download) | Slower (~1.6GB with all deps) |
 | Launches as | macOS .app in /Applications | Terminal command |
 | Best for | Most users | Developers / power users |
