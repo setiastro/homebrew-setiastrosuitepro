@@ -11,6 +11,15 @@ First, add the tap:
 brew tap setiastro/setiastrosuitepro
 ```
 
+### Added the tap before December 2026?
+
+This tap's history was cleaned up in December 2026 to remove old source archives, shrinking it from about 6 GB to under 1 MB. If you added the tap before then, `brew update` shows errors for it. Re-add the tap once to fix that and free the disk space. This does not uninstall SASpro:
+
+```bash
+rm -rf "$(brew --repository setiastro/setiastrosuitepro)"
+brew tap setiastro/setiastrosuitepro
+```
+
 ### Cask (Recommended)
 
 Installs the pre-built signed and notarized DMG. Works on macOS 12 Monterey and later. Homebrew automatically selects the correct build for your Mac (Apple Silicon or Intel).
