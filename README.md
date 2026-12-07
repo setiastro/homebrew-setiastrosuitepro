@@ -5,10 +5,11 @@ Official Homebrew tap for [SetiAstro Suite Pro](https://setiastro.com) — an ad
 
 ## Installation
 
-First, add the tap:
+First, add the tap and trust it. Recent versions of Homebrew only load casks and formulae from third-party taps you have trusted:
 
 ```bash
 brew tap setiastro/setiastrosuitepro
+brew trust setiastro/setiastrosuitepro
 ```
 
 ### Added the tap before December 2026?
@@ -18,6 +19,7 @@ This tap's history was cleaned up in December 2026 to remove old source archives
 ```bash
 rm -rf "$(brew --repository setiastro/setiastrosuitepro)"
 brew tap setiastro/setiastrosuitepro
+brew trust setiastro/setiastrosuitepro
 ```
 
 ### Cask (Recommended)
@@ -69,7 +71,8 @@ brew uninstall --formula saspro
 - Apple Silicon or Intel Mac
 
 ### Formula
-- macOS 12 Monterey or later  
+- macOS 14 Sonoma or later (on Python 3.14, onnxruntime has no builds for older macOS)
+- Apple Silicon (several dependencies no longer publish Intel builds; Intel Macs should use the cask)
 - Homebrew Python 3.14 (`python@3.14`) — installed automatically as a dependency
 - OpenMP (`libomp`) — installed automatically as a dependency
 
@@ -100,7 +103,8 @@ The formula automatically configures Numba to use the OpenMP threading layer (`N
 | Install time | Fast (~400MB download) | Slower (~1.6GB with all deps) |
 | Launches as | macOS .app in /Applications | Terminal command |
 | Best for | Most users | Developers / power users |
-| macOS requirement | 12+ | 12+ |
+| macOS requirement | 12+ | 14+ |
+| Mac | Apple Silicon or Intel | Apple Silicon |
 
 ## Links
 

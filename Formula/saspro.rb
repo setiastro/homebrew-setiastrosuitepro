@@ -5,10 +5,16 @@ class Saspro < Formula
   sha256 "936df453da4531c570e1b9f59b1a6f0b100daac08c118d052d9dc86cd5aa771c"
   license "GPL-3.0-only"
 
+  # Apple Silicon and macOS 14+ only: on Python 3.14, onnxruntime is only
+  # published for Apple Silicon on macOS 14 and later (and has no source
+  # package), and rawpy and numba no longer publish Intel builds. Intel Macs
+  # and older macOS versions should use the cask.
+  depends_on arch: :arm64
+  depends_on "libomp"
+  depends_on macos: :sonoma
   # Pinned on purpose: SASpro is tested against this Python. Bump together with
   # PYTHON_VERSION below. The venv lives in libexec and never touches any other
   # Python installation on the system.
-  depends_on "libomp"
   depends_on "python@3.14"
 
   PYTHON_VERSION = "3.14".freeze
