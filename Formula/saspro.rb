@@ -1,8 +1,8 @@
 class Saspro < Formula
   desc "SetiAstro Suite Pro astrophotography image processing platform"
   homepage "https://setiastro.com"
-  url "https://github.com/setiastro/setiastrosuitepro/archive/refs/tags/V2.2.1.tar.gz"
-  sha256 "936df453da4531c570e1b9f59b1a6f0b100daac08c118d052d9dc86cd5aa771c"
+  url "https://github.com/setiastro/setiastrosuitepro/archive/refs/tags/V2.2.2.tar.gz"
+  sha256 "dbe42089e6ebf0eaa9f564757b36762bc221dbf8176a936fafd04d48548f3c34"
   license "GPL-3.0-only"
 
   # Apple Silicon and macOS 14+ only: on Python 3.14, onnxruntime is only
