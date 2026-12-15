@@ -8,7 +8,7 @@ cask "saspro" do
 
   on_intel do
     url "https://github.com/setiastro/setiastrosuitepro/releases/download/V#{version}/SetiAstroSuitePro_macOS_Intel.dmg"
-    sha256 "d34bd5b0e4814fc5c10f778d22d9de1fce5c4e211ed0fece9a12e9d9d75dc97b"  # paste full hash here
+    sha256 "7f33c1202b6119d8b135643c5c0551bfbbaff9bb5665ebbd2393f55ceb11359f"  # paste full hash here
   end
 
   name "SASpro"
