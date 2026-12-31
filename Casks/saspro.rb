@@ -1,14 +1,14 @@
 cask "saspro" do
-  version "2.3.8"
+  version "2.3.9"
 
   on_arm do
     url "https://github.com/setiastro/setiastrosuitepro/releases/download/V#{version}/SetiAstroSuitePro_AppleSilicon.dmg"
-    sha256 "e5c50dd8a6533d68902757818c6e7bc195b0c632dbcec34f4e2b9941ad0c0744"  # paste full hash here
+    sha256 "7d5fae36be13425d35eb93b33ecf35c594f1d621130902232665c8359057b09f"  # paste full hash here
   end
 
   on_intel do
     url "https://github.com/setiastro/setiastrosuitepro/releases/download/V#{version}/SetiAstroSuitePro_macOS_Intel.dmg"
-    sha256 "689f428061fc677dad280c9e953e950ac058f55de31308c5ab3470c219058a11"  # paste full hash here
+    sha256 "d052d29864b3d0f1c86624034924ca820c65a066c59efc988697b61afd3bd491"  # paste full hash here
   end
 
   name "SASpro"
